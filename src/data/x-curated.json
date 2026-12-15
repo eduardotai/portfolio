@@ -1,0 +1,135 @@
+{
+  "account": {
+    "username": "taisalless",
+    "userId": "1292957611026010113"
+  },
+  "curatedAt": "2026-12-15T13:21:13.360Z",
+  "posts": [
+    {
+      "id": "2132820797370622460",
+      "text": "ok, i'm a bit scared.\n\nasked my grok bot to redo my twitch panels. i typed my gpu wrong (rx 9080xt lmao), then quietly fixed it to 9070xt myself without telling it.\n\nit noticed. came back like \"hey, setup panel says 9070xt now, did you change it?\"\n\nand it's picking up my",
+      "created_at": "2026-12-15T12:51:18.000Z",
+      "url": "https://x.com/taisalless/status/2132820797370622460"
+    },
+    {
+      "id": "2132176273594339723",
+      "text": "you can come, grok 4.8 \n\nI'm ready https://t.co/QDiv5zL6vX",
+      "created_at": "2026-12-13T18:10:12.000Z",
+      "url": "https://x.com/taisalless/status/2132176273594339723"
+    },
+    {
+      "id": "2131477285660422635",
+      "text": "GPT 6.3 astra just dropped\n\nnow it's your turn @AnthropicAI",
+      "created_at": "2026-12-11T19:52:40.000Z",
+      "url": "https://x.com/taisalless/status/2131477285660422635"
+    },
+    {
+      "id": "2131470146141110394",
+      "text": "SpaceXSI is building such an environment for the AI era that, in time, it will be inevitable to move to their ecosystem, I'd say. There's gold in there.",
+      "created_at": "2026-12-11T19:24:18.000Z",
+      "url": "https://x.com/taisalless/status/2131470146141110394"
+    },
+    {
+      "id": "2131469088396599591",
+      "text": "Has anyone who applied to the Grok for Builders program received their acceptance notification yet?",
+      "created_at": "2026-12-11T19:20:06.000Z",
+      "url": "https://x.com/taisalless/status/2131469088396599591"
+    },
+    {
+      "id": "2131387571250905177",
+      "text": "Grok Bot team is unhinged.\n\nDec 1 → 1.6\nDec 3 → 1.7\nDec 8 → 1.9\nDec 9 → 1.10\nDec 10 → Apple Watch\nDec 11 → 1.11.0\nDec 11 → 1.11.1 (a few hours later)\n\nThey shipped two versions before lunch today.\n\nMost companies ship this much in a quarter. These guys are just casually https://t.co/7eJEVL8LxX",
+      "created_at": "2026-12-11T13:56:10.000Z",
+      "url": "https://x.com/taisalless/status/2131387571250905177"
+    },
+    {
+      "id": "2131322192105181368",
+      "text": "If Grok 4.8 doesn't drop today we're looking at next week. And yeah... that sucks.\n\nStill hoping it's actually good when it finally lands.",
+      "created_at": "2026-12-11T09:36:23.000Z",
+      "url": "https://x.com/taisalless/status/2131322192105181368"
+    },
+    {
+      "id": "2131104335723467024",
+      "text": "Does the Grok bot team even sleep? The shipping pace lately is genuinely insane. Blink and they’ve pushed another update.",
+      "created_at": "2026-12-10T19:10:42.000Z",
+      "url": "https://x.com/taisalless/status/2131104335723467024"
+    },
+    {
+      "id": "2131098203470667833",
+      "text": "Quase 20 anos depois a Riot descobriu que jogo de equipe fica mais competitivo com... chat de voz.\n\nSurpresa zero.\n\nAgora o BR finalmente tem Team Voice no Patch 26.24.",
+      "created_at": "2026-12-10T18:46:20.000Z",
+      "url": "https://x.com/taisalless/status/2131098203470667833"
+    },
+    {
+      "id": "2130963346186740044",
+      "text": "I really liked the “Refine this post” / Enhance with Grok feature on X.\n\nOne click to fix grammar, tighten the wording, or clean up the flow while keeping my own voice. No copy-pasting into another window, no extra friction.\n\nEspecially useful when English isn’t your first",
+      "created_at": "2026-12-10T09:50:27.000Z",
+      "url": "https://x.com/taisalless/status/2130963346186740044"
+    },
+    {
+      "id": "2130961143204048910",
+      "text": "Chat de voz no LoL é a feature mais óbvia que a Riot demorou 17 anos pra colocar.\n\nTodo jogo de equipe tem. Ponto.\n\nSe não aguenta, desativa.",
+      "created_at": "2026-12-10T09:41:42.000Z",
+      "url": "https://x.com/taisalless/status/2130961143204048910"
+    },
+    {
+      "id": "2130370063769497628",
+      "text": "Grok 4.8 inbound.\n\nYou saw it here first.",
+      "created_at": "2026-12-08T18:32:58.000Z",
+      "url": "https://x.com/taisalless/status/2130370063769497628"
+    },
+    {
+      "id": "2130288073682346437",
+      "text": "grok 4.8 is either already in your hands or 24h away and nobody can prove which\n\nelon says it's several variants still in beta\nthe whole rl and inference stack got rewritten from scratch in c/c++\nthe dec 9 date is a fan's teaser\n\nso if your grok got noticeably smarter this week,",
+      "created_at": "2026-12-08T13:07:10.000Z",
+      "url": "https://x.com/taisalless/status/2130288073682346437"
+    },
+    {
+      "id": "2130055253307376090",
+      "text": "grok build agents just went multiplayer\n\ntag @build in slack or teams and the whole team steers the same agent mid-run\n\nruns on a team service account, so your secrets never touch the vm\n\nwhoever's steering gets the commits, the approval prompts and the bill\n\nvibecoding is a team https://t.co/9fdVM0aMCd",
+      "created_at": "2026-12-07T21:42:01.000Z",
+      "url": "https://x.com/taisalless/status/2130055253307376090"
+    },
+    {
+      "id": "2129894030796288498",
+      "text": "Sempre que falam de SpaceX ou Tesla, aparece o mesmo comentário: \"O Elon não construiu nada, ele só colocou dinheiro. Quem fez foram os engenheiros. Qualquer pessoa com dinheiro faria igual.\"\n\nEsse argumento cai por terra com um exercício simples: tente fazer um lápis sozinho. https://t.co/GRvxOeYseJ",
+      "created_at": "2026-12-07T11:01:23.000Z",
+      "url": "https://x.com/taisalless/status/2129894030796288498"
+    },
+    {
+      "id": "2129857005548687438",
+      "text": "Eu Criei um \"Diablo Idle\" Cyberpunk em Menos de 1 Mês! (NEON IDLE) https://t.co/8ysV4nOoyg",
+      "created_at": "2026-12-07T08:34:15.000Z",
+      "url": "https://x.com/taisalless/status/2129857005548687438"
+    },
+    {
+      "id": "2129650892735717637",
+      "text": "graças a meu bom Deus\n\n3 horas e meia desde que comecei \n\ninstScreen está nativo no linux e omarchy https://t.co/NsQ6mZL6L7",
+      "created_at": "2026-12-06T18:55:14.000Z",
+      "url": "https://x.com/taisalless/status/2129650892735717637"
+    },
+    {
+      "id": "2129340082960179625",
+      "text": "Hot take: if you ship real software (apps, games, systems people actually use), a software engineering degree is just a four-year tax on time you could spend building.\n\nSchool won't teach you judgment: what to build, when the AI is wrong, or how systems fail in production. You",
+      "created_at": "2026-12-05T22:20:11.000Z",
+      "url": "https://x.com/taisalless/status/2129340082960179625"
+    },
+    {
+      "id": "2128785173378457645",
+      "text": "Remember NeonIdle?\n\nSince the launch I’ve been working hard and a lot of new stuff is already in the game.\n\nAn android still hunts a city that never sleeps. Let the Tactical AI fight for you, or take WASD control for 1.5× gains whenever you want.\n\n• 10 unique androids  \n• 140 https://t.co/ph97Ceidmt",
+      "created_at": "2026-12-04T09:35:10.000Z",
+      "url": "https://x.com/taisalless/status/2128785173378457645"
+    },
+    {
+      "id": "2128386394791809495",
+      "text": "This has been the obvious play the whole time.\n\nEveryone else is burning cash and compute racing each other on benchmarks, pricing, and rate limits. Meanwhile Elon just keeps stacking the actual foundation.\n\nNo model exists without GPUs. He has the compute and the energy to run https://t.co/U9IB2Qt8y9",
+      "created_at": "2026-12-03T07:10:34.000Z",
+      "url": "https://x.com/taisalless/status/2128386394791809495"
+    },
+    {
+      "id": "2128380708942979217",
+      "text": "Cloudflare’s CEO just said to assume anything using RSA or elliptic curve crypto is no longer safe.\n\nWhen asked if RSA-2048 is cracked: “There are things worse than that.”\n\nThis isn’t quantum computers. It’s AI finding weaknesses we missed for decades. He’s calling it post-AI https://t.co/HQC4AEg8f4",
+      "created_at": "2026-12-03T06:47:59.000Z",
+      "url": "https://x.com/taisalless/status/2128380708942979217"
+    }
+  ]
+}
