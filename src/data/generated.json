@@ -1,15 +1,15 @@
 {
-  "fetchedAt": "2026-12-15T12:23:26.624Z",
+  "fetchedAt": "2026-12-15T14:10:04.237Z",
   "github": {
     "login": "eduardotai",
     "followers": 13,
-    "publicRepos": 49,
+    "publicRepos": 50,
     "since": "2020-04-22T00:48:19Z",
     "stars": 5,
     "languages": [
       [
         "TypeScript",
-        16
+        17
       ],
       [
         "JavaScript",
@@ -33,6 +33,15 @@
       ]
     ],
     "recent": [
+      {
+        "name": "portfolio",
+        "description": "Portfolio de Eduardo Tai: projetos, links e vídeos. Site estático (Vite).",
+        "url": "https://github.com/eduardotai/portfolio",
+        "homepage": null,
+        "language": "TypeScript",
+        "stars": 0,
+        "pushedAt": "2026-12-15T14:05:51Z"
+      },
       {
         "name": "rundb",
         "description": "Community PC game performance database with real hardware reports, FPS data, settings, and compatibility insights.",
@@ -77,15 +86,50 @@
         "language": "TypeScript",
         "stars": 0,
         "pushedAt": "2026-12-08T10:56:03Z"
+      }
+    ],
+    "activity": [
+      {
+        "kind": "release",
+        "repo": "ttbr-releases",
+        "url": "https://github.com/eduardotai/ttbr-releases/releases/tag/v0.5.27",
+        "text": "TTBR Desktop v0.5.27",
+        "date": "2026-12-13T22:06:43Z"
       },
       {
-        "name": "penduricalho",
-        "description": "Physics-based idle pendulum clicker built with Vite + React + Matter.js",
-        "url": "https://github.com/eduardotai/penduricalho",
-        "homepage": "https://penduricalho.vercel.app",
-        "language": "TypeScript",
-        "stars": 0,
-        "pushedAt": "2026-11-19T13:36:04Z"
+        "kind": "push",
+        "repo": "howtocodewithai-app",
+        "url": "https://github.com/eduardotai/howtocodewithai-app/commits/main",
+        "text": "push → main",
+        "date": "2026-12-08T10:56:04Z"
+      },
+      {
+        "kind": "push",
+        "repo": "eduardotai",
+        "url": "https://github.com/eduardotai/eduardotai/commits/master",
+        "text": "push → master",
+        "date": "2026-12-08T10:41:02Z"
+      },
+      {
+        "kind": "push",
+        "repo": "instscreen",
+        "url": "https://github.com/eduardotai/instscreen/commits/master",
+        "text": "push → master",
+        "date": "2026-12-06T20:31:59Z"
+      },
+      {
+        "kind": "release",
+        "repo": "instscreen",
+        "url": "https://github.com/eduardotai/instscreen/releases/tag/v0.10.0",
+        "text": "v0.10.0 — Native Linux & Omarchy support",
+        "date": "2026-12-06T19:15:26Z"
+      },
+      {
+        "kind": "push",
+        "repo": "instscreen",
+        "url": "https://github.com/eduardotai/instscreen/commits/master",
+        "text": "push → master",
+        "date": "2026-12-03T08:35:01Z"
       }
     ]
   },

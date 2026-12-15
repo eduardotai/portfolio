@@ -12,7 +12,8 @@ with sync_playwright() as p:
         pg = ctx.new_page()
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
-        pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+        # only errors from our own origin count; embedded players (Twitch/YouTube) log their own noise
+        pg.on("console", lambda m: errs.append(m.text) if m.type == "error" and (m.location or {}).get("url", "").startswith(URL.rstrip("/")) else None)
         pg.goto(URL, wait_until="networkidle")
         pg.wait_for_timeout(800)
         pg.screenshot(path=f"{OUT}/{name}-hero.png")
@@ -41,7 +42,8 @@ with sync_playwright() as p:
             if not pg.locator(".video iframe").count(): fails.append("yt embed did not mount")
         overflow = pg.evaluate("document.documentElement.scrollWidth > innerWidth")
         if overflow: fails.append(f"{name}: horizontal overflow")
-        real = [e for e in errs if "youtube" not in e.lower() and "decapi" not in e.lower()]
+        # getLayoutMap: permission-policy notice raised when the embedded Twitch player probes the keyboard API
+        real = [e for e in errs if "youtube" not in e.lower() and "decapi" not in e.lower() and "getLayoutMap" not in e]
         if real: fails.append(f"{name}: console errors {real[:3]}")
         ctx.close()
     b.close()

@@ -1,6 +1,13 @@
 import "./style.css";
 import { paletteItems } from "./render.ts";
 import { startSky } from "./sky.ts";
+import { applyLang, lang, setLang } from "./i18n.ts";
+import { initTerminal, openTerminal } from "./terminal.ts";
+import { initSolar } from "./solar.ts";
+import { startLive, state } from "./live.ts";
+import data from "./data/generated.json" with { type: "json" };
+import xCurated from "./data/x-curated.json" with { type: "json" };
+import { techPosts } from "./render.ts";
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = matchMedia("(pointer: fine)").matches;
@@ -10,27 +17,11 @@ const canvas = document.getElementById("sky") as HTMLCanvasElement | null;
 if (canvas) startSky(canvas, reduced);
 
 /* ---------- Language toggle (PT <-> EN) ---------- */
-const langBtn = document.getElementById("lang") as HTMLButtonElement;
-function setLang(lang: "pt" | "en") {
-  document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
-  document.querySelectorAll<HTMLElement>("[data-en]").forEach((el) => {
-    if (el.dataset.pt === undefined) el.dataset.pt = el.textContent ?? "";
-    el.textContent = lang === "en" ? el.dataset.en! : el.dataset.pt;
-  });
-  for (const [attr, key] of [["aria-label", "enLabel"], ["placeholder", "enPh"], ["alt", "enAlt"]] as const) {
-    document.querySelectorAll<HTMLElement>("[data-" + key.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase()) + "]").forEach((el) => {
-      const ptKey = "pt" + key.slice(2);
-      if (el.dataset[ptKey] === undefined) el.dataset[ptKey] = el.getAttribute(attr) ?? "";
-      el.setAttribute(attr, lang === "en" ? el.dataset[key]! : el.dataset[ptKey]!);
-    });
-  }
-  document.getElementById("lang-code")!.textContent = lang === "pt" ? "EN" : "PT";
-  try { localStorage.setItem("lang", lang); } catch { /* private mode: language just isn't remembered */ }
-}
-langBtn.addEventListener("click", () => setLang(document.documentElement.lang === "en" ? "pt" : "en"));
+document.getElementById("lang")!.addEventListener("click", () => setLang(lang() === "en" ? "pt" : "en"));
 let saved: string | null = null;
 try { saved = localStorage.getItem("lang"); } catch { /* ignore */ }
 if (saved === "en" || (!saved && !navigator.language.toLowerCase().startsWith("pt"))) setLang("en");
+else applyLang();
 
 /* ---------- Cursor glow + card tilt ---------- */
 if (finePointer && !reduced) {
@@ -67,33 +58,25 @@ if (!reduced && "IntersectionObserver" in window) {
   document.querySelectorAll(".section, .card").forEach((el) => { el.classList.add("reveal"); io.observe(el); });
 }
 
-/* ---------- YouTube lite embed ---------- */
-document.querySelectorAll<HTMLButtonElement>("button.yt").forEach((b) => {
-  b.addEventListener("click", () => {
-    const f = document.createElement("iframe");
-    f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.yt + "?autoplay=1&rel=0";
-    f.title = b.getAttribute("aria-label") ?? "YouTube";
-    f.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";
-    f.allowFullscreen = true;
-    b.replaceWith(f);
-  });
+/* ---------- YouTube lite embed (delegated: the list is re-rendered by live updates) ---------- */
+document.addEventListener("click", (e) => {
+  const b = (e.target as HTMLElement).closest<HTMLButtonElement>("button.yt");
+  if (!b) return;
+  const f = document.createElement("iframe");
+  f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.yt + "?autoplay=1&rel=0";
+  f.title = b.getAttribute("aria-label") ?? "YouTube";
+  f.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+  f.allowFullscreen = true;
+  b.replaceWith(f);
 });
 
-/* ---------- Twitch live status (public, no key; best effort) ---------- */
+/* ---------- Solar system, terminal, live data ---------- */
+initSolar();
+initTerminal();
+state.repos = data.github.recent;
+state.posts = techPosts(xCurated.posts);
 const idle = (fn: () => void) => ("requestIdleCallback" in window ? requestIdleCallback(fn, { timeout: 3000 }) : setTimeout(fn, 1500));
-idle(async () => {
-  try {
-    const r = await fetch("https://decapi.me/twitch/uptime/lordd10", { signal: AbortSignal.timeout(6000) });
-    const txt = (await r.text()).trim();
-    if (!r.ok || !txt || /offline|error|not found|invalid/i.test(txt)) return;
-    document.body.classList.add("is-live");
-    document.querySelectorAll<HTMLElement>(".live-dot").forEach((d) => (d.hidden = false));
-    const s = document.getElementById("twitch-status");
-    if (s) { s.dataset.pt = "ao vivo agora"; s.dataset.en = "live now"; s.textContent = document.documentElement.lang === "en" ? s.dataset.en : s.dataset.pt; }
-    const line = document.getElementById("twitch-line");
-    if (line) { line.dataset.pt = "AO VIVO há " + txt; line.dataset.en = "LIVE for " + txt; line.textContent = document.documentElement.lang === "en" ? line.dataset.en : line.dataset.pt; }
-  } catch { /* status is decorative; the channel link still works */ }
-});
+idle(() => startLive(data.youtube.lordd10));
 
 /* ---------- Command palette (Ctrl/Cmd+K) ---------- */
 const dlg = document.getElementById("palette") as HTMLDialogElement;
@@ -124,7 +107,7 @@ function renderList() {
   if (!shown.length) {
     const li = document.createElement("li");
     li.className = "pal-empty";
-    li.textContent = document.documentElement.lang === "en" ? "Nothing found" : "Nada encontrado";
+    li.textContent = lang() === "en" ? "Nothing found" : "Nada encontrado";
     list.append(li);
   }
   q.setAttribute("aria-activedescendant", shown.length ? "pal-" + active : "");
@@ -138,7 +121,8 @@ function go(idx: number) {
   const it = shown[idx];
   if (!it) return;
   dlg.close();
-  if (it.url.startsWith("#")) document.querySelector(it.url)?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+  if (it.url === "terminal:") openTerminal();
+  else if (it.url.startsWith("#")) document.querySelector(it.url)?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
   else if (it.url.startsWith("mailto:")) location.href = it.url;
   else window.open(it.url, "_blank", "noopener");
 }
@@ -151,8 +135,11 @@ function openPalette() {
 }
 document.getElementById("open-palette")!.addEventListener("click", openPalette);
 addEventListener("keydown", (e) => {
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); dlg.open ? dlg.close() : openPalette(); }
-  else if (e.key === "/" && !dlg.open && !(e.target instanceof HTMLInputElement)) { e.preventDefault(); openPalette(); }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    if (dlg.open) dlg.close();
+    else if (!document.querySelector("dialog[open]")) openPalette();
+  } else if (e.key === "/" && !document.querySelector("dialog[open]") && !(e.target instanceof HTMLInputElement)) { e.preventDefault(); openPalette(); }
 });
 q.addEventListener("input", () => { active = 0; renderList(); });
 q.addEventListener("keydown", (e) => {

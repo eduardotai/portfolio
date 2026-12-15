@@ -2,6 +2,7 @@
 // Writes src/data/generated.json and public/avatar.jpg. If the network fails,
 // the previously committed files are kept so the build still works offline.
 import { writeFile, readFile, mkdir } from "node:fs/promises";
+import { shapeEvents } from "../shared/github-shape.mjs";
 
 const USER = "eduardotai";
 const YT = { lordd10: "UCc5xdDc4d6ZqYTHrwqbyAWg", orbitsignal: "UCXl6aycSLgjynMEIcWRKgZg" };
@@ -37,7 +38,7 @@ async function youtube(channelId) {
 }
 
 async function main() {
-  const [user, repos] = await Promise.all([gh("/users/" + USER), gh("/users/" + USER + "/repos?per_page=100&type=owner")]);
+  const [user, repos, events] = await Promise.all([gh("/users/" + USER), gh("/users/" + USER + "/repos?per_page=100&type=owner"), gh("/users/" + USER + "/events/public?per_page=50").catch(() => [])]);
   const own = repos.filter((r) => !r.fork && !r.archived && r.name !== USER);
   const langs = {};
   for (const r of own) if (r.language) langs[r.language] = (langs[r.language] || 0) + 1;
@@ -54,6 +55,7 @@ async function main() {
         .sort((a, b) => Date.parse(b.pushed_at) - Date.parse(a.pushed_at))
         .slice(0, 6)
         .map((r) => ({ name: r.name, description: r.description, url: r.html_url, homepage: r.homepage || null, language: r.language, stars: r.stargazers_count, pushedAt: r.pushed_at })),
+      activity: shapeEvents(events).map(({ head, ...a }) => a),
     },
     youtube: { lordd10: await youtube(YT.lordd10), orbitsignal: await youtube(YT.orbitsignal) },
   };
