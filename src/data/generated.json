@@ -1,0 +1,158 @@
+{
+  "fetchedAt": "2026-12-15T12:23:26.624Z",
+  "github": {
+    "login": "eduardotai",
+    "followers": 13,
+    "publicRepos": 49,
+    "since": "2020-04-22T00:48:19Z",
+    "stars": 5,
+    "languages": [
+      [
+        "TypeScript",
+        16
+      ],
+      [
+        "JavaScript",
+        14
+      ],
+      [
+        "HTML",
+        5
+      ],
+      [
+        "Python",
+        4
+      ],
+      [
+        "CSS",
+        3
+      ],
+      [
+        "SCSS",
+        1
+      ]
+    ],
+    "recent": [
+      {
+        "name": "rundb",
+        "description": "Community PC game performance database with real hardware reports, FPS data, settings, and compatibility insights.",
+        "url": "https://github.com/eduardotai/rundb",
+        "homepage": "https://rundb-ten.vercel.app",
+        "language": "TypeScript",
+        "stars": 1,
+        "pushedAt": "2026-12-14T09:32:53Z"
+      },
+      {
+        "name": "instscreen",
+        "description": "Compartilhe tela, áudio e voz com amigos por um link. P2P, cifrado, grátis e de código aberto. App Windows em Rust + navegador.",
+        "url": "https://github.com/eduardotai/instscreen",
+        "homepage": "https://instscreen.com.br",
+        "language": "Rust",
+        "stars": 0,
+        "pushedAt": "2026-12-14T01:24:45Z"
+      },
+      {
+        "name": "ttbr-releases",
+        "description": "Public TTBR Desktop installer binaries. Source is private.",
+        "url": "https://github.com/eduardotai/ttbr-releases",
+        "homepage": null,
+        "language": null,
+        "stars": 0,
+        "pushedAt": "2026-12-13T22:06:43Z"
+      },
+      {
+        "name": "claude-usage-dashboard",
+        "description": "Burnboard: local-first dashboard of token usage and API-equivalent cost across AI coding agents (Claude Code, Codex CLI, Cursor, Grok Build, Grok Bot). npx burnboard",
+        "url": "https://github.com/eduardotai/claude-usage-dashboard",
+        "homepage": "https://github.com/eduardotai/claude-usage-dashboard#readme",
+        "language": "TypeScript",
+        "stars": 2,
+        "pushedAt": "2026-12-10T14:09:22Z"
+      },
+      {
+        "name": "howtocodewithai-app",
+        "description": "HowToCodeWithAI — https://howtocodewithai.app",
+        "url": "https://github.com/eduardotai/howtocodewithai-app",
+        "homepage": "https://howtocodewithai.app",
+        "language": "TypeScript",
+        "stars": 0,
+        "pushedAt": "2026-12-08T10:56:03Z"
+      },
+      {
+        "name": "penduricalho",
+        "description": "Physics-based idle pendulum clicker built with Vite + React + Matter.js",
+        "url": "https://github.com/eduardotai/penduricalho",
+        "homepage": "https://penduricalho.vercel.app",
+        "language": "TypeScript",
+        "stars": 0,
+        "pushedAt": "2026-11-19T13:36:04Z"
+      }
+    ]
+  },
+  "youtube": {
+    "lordd10": [
+      {
+        "id": "2jLsP4YtyPA",
+        "title": "Criei um jogo inteiro em menos de 1 mês",
+        "published": "2026-12-10T11:02:57+00:00"
+      },
+      {
+        "id": "ENgPwfjhsqA",
+        "title": "A IA fez meu jogo? O making-of REAL do Neon Idle!",
+        "published": "2026-12-09T14:47:04+00:00"
+      },
+      {
+        "id": "DYt3W6qQBDY",
+        "title": "POE2 ao vivo: Warrior do zero na campanha",
+        "published": "2026-12-07T22:40:15+00:00"
+      },
+      {
+        "id": "dZX-pZci5Ow",
+        "title": "Eu Criei um \"Diablo Idle\" Cyberpunk em Menos de 1 Mês! (NEON IDLE)",
+        "published": "2026-12-07T08:39:57+00:00"
+      },
+      {
+        "id": "JLgCLSddbNM",
+        "title": "🔴 LIVE DEV: Vibecodando Neon Idle no Godot 4 com IA (Gamedev Indie BR)",
+        "published": "2026-11-26T21:39:52+00:00"
+      },
+      {
+        "id": "6w4UjtpBaPw",
+        "title": "Eu Não Consigo Mais Viver Sem IA (e Este Vídeo Foi Editado Por Uma)",
+        "published": "2026-10-13T08:06:38+00:00"
+      }
+    ],
+    "orbitsignal": [
+      {
+        "id": "CNIawiqgZkk",
+        "title": "22.5 Hours Later, the Tower Caught Starship #Shorts",
+        "published": "2026-11-17T21:05:29+00:00"
+      },
+      {
+        "id": "CrgnZlhucRY",
+        "title": "Can SpaceX Catch Both Halves of Starship? #Shorts",
+        "published": "2026-11-10T21:05:16+00:00"
+      },
+      {
+        "id": "6Eh8lYopu7U",
+        "title": "Raptor 3 Weighs 1,525 kg #Shorts",
+        "published": "2026-11-05T21:05:18+00:00"
+      },
+      {
+        "id": "WluiuzY3VPo",
+        "title": "Why SpaceX Made the Chopsticks Shorter #Shorts",
+        "published": "2026-11-04T16:23:24+00:00"
+      },
+      {
+        "id": "S2hu_jc6EU8",
+        "title": "About 50 Camera Views on Starship V3 #Shorts",
+        "published": "2026-11-03T16:21:48+00:00"
+      },
+      {
+        "id": "sos7L0TD9Gs",
+        "title": "What's Inside Starship's Booster? A Giant Pipe #Shorts",
+        "published": "2026-11-01T21:05:38+00:00"
+      }
+    ]
+  }
+}
